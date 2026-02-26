@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codeflux</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0a0a0a;
+      color: #cfd8dc;
+    }
+
+    /* NAVBAR */
+    nav {
+      background: linear-gradient(135deg, #001f3f, #000814);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e1e8eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #00aaff;
+      user-select: none;
+    }
+
+    .menu {
+      display: flex;
+      gap: 25px;
+    }
+
+    .menu a {
+      color: #cfd8dc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .menu a:hover {
+      color: #00aaff;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #00aaff;
+      user-select: none;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #001f3f, #000814);
+      color: #e1e8eb;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00aaff;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #004e89;
+      color: #e1e8eb;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 170, 255, 0.4);
+    }
+
+    .btn:hover {
+      background: #007acc;
+      box-shadow: 0 6px 12px rgba(0, 170, 255, 0.7);
+    }
+
+    section {
+      padding: 60px 10%;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      color: #00aaff;
+      text-shadow: 0 0 5px #004e89;
+    }
+
+    .cards {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: #121212;
+      padding: 30px;
+      width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 170, 255, 0.3);
+      transition: 0.3s;
+      color: #cfd8dc;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 170, 255, 0.6);
+    }
+
+    .card .btn {
+      margin-top: 15px;
+      background: #005f99;
+      box-shadow: 0 4px 8px rgba(0, 160, 255, 0.5);
+    }
+
+    .card .btn:hover {
+      background: #0088cc;
+      box-shadow: 0 6px 14px rgba(0, 160, 255, 0.8);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #001f3f, #000814);
+      color: #a1b0b8;
+      text-align: center;
+      padding: 20px;
+      user-select: none;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .menu {
+        display: none;
+        flex-direction: column;
+        background: #000814;
+        width: 100%;
+        padding: 15px 0;
+      }
+
+      .menu.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Seção explicativa Criação de Sites */
+    #criacao-sites {
+      background-color: #0f1a2b;
+      padding: 60px 10%;
+      color: #cfd8dc;
+      text-align: left;
+    }
+
+    #criacao-sites h2 {
+      text-align: center;
+      color: #00aaff;
+      margin-bottom: 30px;
+    }
+
+    #criacao-sites ul {
+      max-width: 700px;
+      margin: 0 auto;
+      padding-left: 20px;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    #criacao-sites a.btn {
+      display: block;
+      text-align: center;
+      margin: 30px auto 0 auto;
+      background-color: #004e89;
+      padding: 12px 30px;
+    }
+
+    #criacao-sites a.btn:hover {
+      background-color: #007acc;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- MENU -->
+  <nav>
+    <div class="logo">Codeflux</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="menu" id="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Soluções Digitais para seu Negócio</h1>
+    <p>Criamos sites profissionais e modernos.</p>
+    <a href="#contato" class="btn">Fale Conosco</a>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <h2>Sobre Nós</h2>
+    <p>
+      Especialistas em desenvolvimento web com foco em resultado.
+    </p>
+    <a href="#servicos" class="btn">Ver Serviços</a>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <h2>Nossos Serviços</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Criação de Sites</h3>
+        <p>Sites profissionais e responsivos.</p>
+        <!-- Botão agora rola para explicação -->
+        <a href="#criacao-sites" class="btn">Como Funciona</a>
+      </div>
+      <div class="card">
+        <h3>Landing Pages</h3>
+        <p>Páginas focadas em conversão.</p>
+        <a href="#contato" class="btn">Solicitar</a>
+      </div>
+      <div class="card">
+        <h3>Manutenção</h3>
+        <p>Suporte contínuo para seu projeto.</p>
+        <a href="#contato" class="btn">Solicitar</a>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:50px;">
+      <a href="#contato" class="btn">Solicite um Orçamento</a>
+    </div>
+  </section>
+
+  <!-- NOVA SEÇÃO: COMO FUNCIONA A CRIAÇÃO DE SITES -->
+  <section id="criacao-sites">
+    <h2>Como Funciona a Criação de Sites</h2>
+	<ul>
+      <li><p>Nosso processo é pensado para ser rápido, eficiente e personalizado para sua marca:</p></li>
+   
+      <li><strong>1. Planejamento:</strong> Entendemos seu negócio e público-alvo.</li>
+      <li><strong>2. Design Personalizado:</strong> Layouts modernos e responsivos.</li>
+      <li><strong>3. Desenvolvimento:</strong> Sites otimizados para SEO e performance.</li>
+      <li><strong>4. Testes e Lançamento:</strong> Garantimos que tudo funcione perfeitamente.</li>
+      <li><strong>5. Suporte Continuado:</strong> Acompanhamos seu site após o lançamento.</li>
+    </ul>
+   
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2>Entre em Contato</h2>
+    <p> <a href="mailto:heyttor.lima.borges2011@gmail.com" class="btn">Enviar Email</a></p>
+    <p style="margin-top:20px;"> <a href="https://wa.me/5511918361894" target="_blank" class="btn">Falar no WhatsApp</a></p>
+  </section>
+
+  <footer>
+    © 2026 Codeflux - Todos os direitos reservados
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+  </script>
+</body>
+
+</html>
